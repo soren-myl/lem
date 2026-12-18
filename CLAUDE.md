@@ -15,18 +15,24 @@ Hvis du arbejder på 'Næste tur', så hold dig til sektionen herunder. Hvis en 
 
 Find delene på deres kommentarer og navne. Linjenumre flytter sig.
 
-- **CSS:** blokken fra `.next-trip-wrap` til `.confirmed-val` i `<style>`. Klasserne starter med `nt-`, `idea-`, `vote-` og `confirmed-`.
-- **HTML:** `<!-- NÆSTE TUR -->` (`#secNext`) med den bekræftede plan (`#confirmedPanel`) og ønsker og ideer (`#ideasList`, `#addIdeaSection`).
-- **Redigér-vinduet:** `<!-- CONFIRMED TRIP EDIT MODAL -->` (`#confirmedOverlay`, felterne `cfDest`, `cfDate`, `cfMatch`, `cfTransport`, `cfHotel`, `cfNotes`).
-- **JavaScript:** afsnittet `// NÆSTE TUR` frem til `// WALL OF FAME`: `renderNextTrip`, `renderIdeas`, `addIdea`, `voteIdea`, `deleteIdea`, `openConfirmedEdit`, `saveConfirmed`.
+Sektionen har to faser. Først stemmer de 6 (`NT_VOTERS`) med 👍 på forslag i tre grupper: fly ud, fly hjem og overnatning. Når nogen trykker "Lås valget", viser sektionen en statusside med de valgte forslag og turinfo. "Lås op" går tilbage til afstemningen.
+
+- **CSS:** blokken fra `.next-trip-wrap` til `.nt-empty` i `<style>`. Klasserne starter med `nt-`, `idea-`, `vote-` og `confirmed-`.
+- **HTML:** `<!-- NÆSTE TUR -->` (`#secNext`). `#ntApp` bygges af JavaScript (afstemning eller statusside). Ønsker og ideer (`#ideasList`, `#addIdeaSection`) står under.
+- **Vinduer:** `<!-- CONFIRMED TRIP EDIT MODAL -->` er turinfo (`#confirmedOverlay`, felterne `cfDest`, `cfDate`, `cfMatch`, `cfOther`, `cfNotes`). `<!-- NÆSTE TUR: NYT FORSLAG -->` (`#ntPropOverlay`) og `<!-- NÆSTE TUR: LÅS VALGET -->` (`#ntLockOverlay`).
+- **JavaScript:** afsnittet `// NÆSTE TUR` frem til `// WALL OF FAME`. Konstanterne `NT_VOTERS`, `NT_OWN_FLIGHT` (Ribe flyver fra Billund) og `NT_GROUPS` står øverst. `renderNextTrip` henter data (`ntLoad`) og tegner (`renderNtApp` → `ntVotingHtml` eller `ntStatusHtml`). Handlinger: `ntToggleVote`, `ntSaveProposal`, `ntDeleteProposal`, `ntSaveLock`, `ntUnlock`, `saveConfirmed`. Ideerne: `renderIdeas`, `addIdea`, `voteIdea`, `deleteIdea`.
 - **Menupunktet:** `#nav-next` i headeren og `#mnav-next` i mobilmenuen. Sektionen vises med `showSection('next')`.
+- **Hvem er du:** navnet gemmes i browseren (`localStorage` nøglen `lemVoter`). Der er ingen login.
 
 ### Data
 
-- Fanen `nexttrip` i Sheet'et er nøgle/værdi-par: `destination`, `date`, `match`, `transport`, `hotel`, `notes`. Læses med `api({method:'GET',sheet:'nexttrip'})` og gemmes med `api({action:'setNext',key,value})`.
+- Fanen `nexttrip` er nøgle/værdi-par: `destination`, `date`, `match`, `otherflights`, `notes` (turinfo), `locked` (navnet på den, der låste; tom = ikke låst) og `win_ud`, `win_hjem`, `win_overnatning` (id på det valgte forslag). Læses med `api({method:'GET',sheet:'nexttrip'})` og gemmes med `api({action:'setNext',key,value})`. De gamle nøgler `transport` og `hotel` bruges ikke længere.
+- Fanen `proposals` har `id`, `group` (`ud` / `hjem` / `overnatning`), `title`, `link`, `times` (tider for fly, datoer for overnatning), `price` (pris i alt), `persons` (antal, prisen dækker), `author`. Pris pr. person = `price / persons`.
+- Fanen `votes` har `id`, `proposalId`, `voter`. Én række er én 👍. At fjerne en 👍 er `delete` på rækkens id.
+- Sheets kan lave tider, datoer og tal om. Tekstfelter gemmes derfor med `'` foran (`ntAsText`) og læses med `ntTxt`.
 - Fanen `ideas` har rækker med `id`, `title`, `type` (`destination` / `event` / `time`), `detail`, `votes`, `author`. Bruges med `action:'add'`, `'delete'` og `'vote'`.
 
-At ændre selve planen eller ideerne er en ændring i Sheet'et, ikke i koden: brug "Rediger plan" på siden eller Sheet'et direkte. Et nyt felt i planen kræver både en ny nøgle i `saveConfirmed` og `renderNextTrip` og et nyt input i redigér-vinduet. Apps Script'et ligger ikke i repoet: tjek med Søren, om det gemmer nye nøgler, før du bygger på det.
+At ændre forslag, stemmer eller turinfo er en ændring i Sheet'et, ikke i koden: brug knapperne på siden eller Sheet'et direkte. Et nyt felt i turinfo kræver en ny nøgle i `NT_INFO_FIELDS`, et nyt input i turinfo-vinduet og visning i `ntStatusHtml`. Apps Script'et ligger ikke i repoet. Det opretter selv nye faner, men kender kun kolonnerne for de faner, Søren har sat op: tjek med ham før en ny kolonne.
 
 ## Arbejdsgang
 
