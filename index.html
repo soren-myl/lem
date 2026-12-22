@@ -173,8 +173,7 @@ main{max-width:1200px;margin:0 auto;padding:2rem 1.5rem}
 @media(max-width:480px){.ti-s{display:none}}
 
 /* ── NEXT TRIP ───────────────────────────────────────────── */
-.next-trip-wrap{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem}
-@media(max-width:700px){.next-trip-wrap{grid-template-columns:1fr}}
+.next-trip-wrap{display:flex;flex-direction:column;gap:1.25rem}
 .nt-panel{background:var(--card-bg);border:1.5px solid var(--border);border-radius:6px;padding:1.25rem}
 .nt-panel h3{font-family:'Bebas Neue',sans-serif;font-size:1.1rem;letter-spacing:.1em;color:var(--pitch);margin-bottom:1rem;text-transform:uppercase}
 .idea-card{background:var(--panel);border:1px solid var(--border);border-radius:4px;padding:.75rem 1rem;margin-bottom:.6rem;display:flex;align-items:flex-start;gap:.75rem}
@@ -196,6 +195,36 @@ main{max-width:1200px;margin:0 auto;padding:2rem 1.5rem}
 .confirmed-icon{font-size:1.2rem;flex-shrink:0}
 .confirmed-label{font-size:.72rem;color:rgba(245,240,232,.5);letter-spacing:.08em;text-transform:uppercase;margin-bottom:.15rem}
 .confirmed-val{font-size:.92rem;font-weight:500}
+.confirmed-val a{color:var(--lime)}
+.confirmed-sub{font-size:.75rem;color:rgba(245,240,232,.6);margin-top:.1rem}
+.btn-sm.nt-on-dark{background:rgba(200,245,66,.1);border-color:rgba(200,245,66,.3);color:var(--lime)}
+.nt-locked-by{font-size:.72rem;color:rgba(245,240,232,.5);margin:-.4rem 0 .5rem}
+.nt-total{margin-top:.9rem;font-family:'Bebas Neue',sans-serif;font-size:1.3rem;letter-spacing:.05em;color:var(--lime)}
+.nt-notes{margin-top:.75rem;font-size:.82rem;color:rgba(245,240,232,.7);line-height:1.6;white-space:pre-line}
+.nt-actions{display:flex;gap:.5rem;flex-wrap:wrap;margin-top:1rem}
+.nt-chips{display:flex;gap:.4rem;flex-wrap:wrap}
+.nt-chip{border:1.5px solid var(--border);border-radius:20px;padding:.4rem .8rem;background:transparent;font-family:'DM Sans',sans-serif;font-size:.8rem;font-weight:500;color:var(--ink);cursor:pointer;transition:all .15s}
+.nt-chip.on{background:var(--pitch);border-color:var(--pitch);color:var(--lime)}
+.nt-hint{font-size:.75rem;color:var(--mud);margin-top:.6rem}
+.nt-info-row{font-size:.88rem;margin-bottom:.3rem}
+.nt-groups{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1rem}
+.nt-prop{position:relative;background:var(--panel);border:1px solid var(--border);border-radius:4px;padding:.75rem 1.75rem .65rem .85rem;margin-bottom:.6rem}
+.nt-prop.mine{border-color:var(--grass);box-shadow:inset 3px 0 0 var(--grass)}
+.nt-prop-top{display:flex;gap:.6rem;align-items:flex-start}
+.nt-prop-body{flex:1;min-width:0}
+.nt-prop-title{font-weight:500;font-size:.9rem;overflow-wrap:anywhere}
+.nt-prop-title a{color:var(--grass)}
+.nt-link{display:inline-block;margin-top:.5rem;padding:.2rem .65rem;border:1px solid var(--grass);border-radius:20px;font-size:.72rem;font-weight:500;color:var(--grass);text-decoration:none;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.nt-link:hover{background:var(--grass);color:white}
+.nt-prop-meta{font-size:.75rem;color:var(--mud);margin-top:.15rem}
+.nt-price{font-family:'Bebas Neue',sans-serif;font-size:1.15rem;letter-spacing:.04em;color:var(--pitch);margin-top:.3rem;line-height:1}
+.nt-thumb{flex-shrink:0;background:white;border:1.5px solid var(--border);border-radius:20px;padding:.3rem .6rem;font-family:'DM Sans',sans-serif;font-size:.8rem;font-weight:500;color:var(--ink);cursor:pointer;transition:all .15s}
+.nt-thumb.on{background:var(--lime);border-color:var(--lime);color:var(--pitch)}
+.nt-thumb:disabled{opacity:.5;cursor:not-allowed}
+.nt-voters{font-size:.68rem;color:var(--mud);margin-top:.45rem}
+.nt-del{position:absolute;top:.4rem;right:.4rem;background:none;border:none;color:#bbb;cursor:pointer;font-size:.8rem}
+.nt-missing{font-size:.75rem;color:var(--mud);font-style:italic;margin:.25rem 0 .75rem}
+.nt-empty{font-size:.82rem;color:var(--mud);font-style:italic;margin-bottom:.6rem}
 
 /* ── WALL OF FAME ────────────────────────────────────────── */
 .wall-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:1.25rem}
@@ -399,13 +428,9 @@ footer{background:var(--ink);padding:1.5rem}
   <div id="secNext" style="display:none">
     <div class="sec-hdr"><h2 class="sec-title">Næste Tur</h2><div class="sec-line"></div></div>
     <div class="next-trip-wrap">
-      <!-- Confirmed plan -->
-      <div class="nt-confirmed" id="confirmedPanel">
-        <h3>✅ Bekræftet plan</h3>
-        <div id="confirmedContent"></div>
-        <button class="btn-sm" style="margin-top:1rem;background:rgba(200,245,66,.1);border-color:rgba(200,245,66,.3);color:var(--lime)" onclick="openConfirmedEdit()">✏️ Rediger plan</button>
-      </div>
-      <!-- Ideas / voting -->
+      <!-- Afstemning eller statusside. Bygges af renderNtApp() -->
+      <div id="ntApp"><div class="nt-empty">⏳ Henter næste tur…</div></div>
+      <!-- Ideas -->
       <div class="nt-panel">
         <h3>💡 Ønsker & Ideer</h3>
         <div id="ideasList"></div>
@@ -502,15 +527,52 @@ footer{background:var(--ink);padding:1.5rem}
 <!-- CONFIRMED TRIP EDIT MODAL -->
 <div class="overlay" id="confirmedOverlay">
   <div class="modal">
-    <div class="mhdr"><span class="mttl">Bekræftet Næste Tur</span><button class="mx" onclick="document.getElementById('confirmedOverlay').classList.remove('open')">✕</button></div>
+    <div class="mhdr"><span class="mttl">Turinfo</span><button class="mx" onclick="document.getElementById('confirmedOverlay').classList.remove('open')">✕</button></div>
     <div class="mbody">
-      <div class="fg"><label>Destination</label><input class="fi" id="cfDest" placeholder="f.eks. London"></div>
-      <div class="fg"><label>Dato / periode</label><input class="fi" id="cfDate" placeholder="f.eks. 15–17 august 2025"></div>
-      <div class="fg"><label>Kamp(e)</label><input class="fi" id="cfMatch" placeholder="f.eks. Arsenal vs Chelsea, Emirates"></div>
-      <div class="fg"><label>Transport</label><input class="fi" id="cfTransport" placeholder="f.eks. Fly CPH→LHR"></div>
-      <div class="fg"><label>Hotel / base</label><input class="fi" id="cfHotel" placeholder="f.eks. Travelodge Kings Cross"></div>
-      <div class="fg"><label>Notes</label><textarea class="fta" id="cfNotes"></textarea></div>
-      <button class="fsub" onclick="saveConfirmed()">💾 Gem plan</button>
+      <div class="fg"><label>Destination</label><input class="fi" id="cfDest" placeholder="f.eks. Istanbul"></div>
+      <div class="fg"><label>Dato / periode</label><input class="fi" id="cfDate" placeholder="f.eks. 1.–5. april 2027"></div>
+      <div class="fg"><label>Kamp(e)</label><textarea class="fta" id="cfMatch" placeholder="f.eks. Beşiktaş–Kasımpaşa, Beşiktaş Park, lør 3.4"></textarea></div>
+      <div class="fg"><label>Andre fly</label><textarea class="fta" id="cfOther" placeholder="f.eks. Ribe: Billund → Istanbul, flynummer og tider"></textarea></div>
+      <div class="fg"><label>Noter</label><textarea class="fta" id="cfNotes"></textarea></div>
+      <button class="fsub" onclick="saveConfirmed()">💾 Gem turinfo</button>
+    </div>
+  </div>
+</div>
+
+<!-- NÆSTE TUR: NYT FORSLAG -->
+<div class="overlay" id="ntPropOverlay">
+  <div class="modal">
+    <div class="mhdr"><span class="mttl">Nyt forslag</span><button class="mx" onclick="document.getElementById('ntPropOverlay').classList.remove('open')">✕</button></div>
+    <div class="mbody">
+      <div class="fg"><label>Gruppe</label>
+        <select class="fsel2" id="ntpGroup" onchange="ntPropFormLabels()">
+          <option value="ud">✈️ Fly ud</option>
+          <option value="hjem">✈️ Fly hjem</option>
+          <option value="overnatning">🏨 Overnatning (hotel / Airbnb)</option>
+        </select>
+      </div>
+      <div class="fg"><label>Titel *</label><input class="fi" id="ntpTitle" placeholder="f.eks. Pegasus PC1074 eller Airbnb i Taksim"></div>
+      <div class="fg"><label>Link</label><input class="fi" id="ntpLink" placeholder="https://…"></div>
+      <div class="fg"><label id="ntpTimesLabel">Tider</label><input class="fi" id="ntpTimes" placeholder="f.eks. tor 1.4 15:55 → 20:05"></div>
+      <div class="frow">
+        <div class="fg"><label>Pris i alt (kr.)</label><input class="fi" id="ntpPrice" inputmode="decimal" placeholder="f.eks. 16.470"></div>
+        <div class="fg"><label>Antal personer</label><input class="fi" id="ntpPersons" type="number" min="1" max="20" value="6"></div>
+      </div>
+      <div class="nt-hint" style="margin:-.25rem 0 .75rem">Er prisen tur/retur? Skriv den kun på fly ud, så den ikke tælles to gange.</div>
+      <button class="fsub" onclick="ntSaveProposal()">💾 Gem forslag</button>
+    </div>
+  </div>
+</div>
+
+<!-- NÆSTE TUR: LÅS VALGET -->
+<div class="overlay" id="ntLockOverlay">
+  <div class="modal">
+    <div class="mhdr"><span class="mttl">Lås valget</span><button class="mx" onclick="document.getElementById('ntLockOverlay').classList.remove('open')">✕</button></div>
+    <div class="mbody">
+      <div class="fg"><label>✈️ Fly ud</label><select class="fsel2" id="ntl-ud"></select></div>
+      <div class="fg"><label>✈️ Fly hjem</label><select class="fsel2" id="ntl-hjem"></select></div>
+      <div class="fg"><label>🏨 Overnatning</label><select class="fsel2" id="ntl-overnatning"></select></div>
+      <button class="fsub" onclick="ntSaveLock()">🔒 Lås valget</button>
     </div>
   </div>
 </div>
@@ -930,27 +992,252 @@ function renderTimeline(){
 // NÆSTE TUR
 // ═══════════════════════════════════════════════════════════════
 let ideaFormOpen=false;
+
+// To faser: først stemmer de 6 med 👍 på forslag (fly ud, fly hjem, overnatning).
+// Når nogen låser valget, viser sektionen en statusside i stedet.
+// Data: fanerne 'proposals' og 'votes' (én række pr. 👍) og nøglerne i 'nexttrip'
+// (locked, win_ud, win_hjem, win_overnatning, destination, date, match, otherflights, notes).
+const NT_VOTERS=['Søren','Lars','Kure','Kim R','Kim','Ribe'];
+const NT_OWN_FLIGHT=['Ribe']; // flyver selv fra Billund, så han mangler ikke i fly-afstemningen
+const NT_GROUPS=[
+  {key:'ud',label:'✈️ Fly ud',flight:true},
+  {key:'hjem',label:'✈️ Fly hjem',flight:true},
+  {key:'overnatning',label:'🏨 Overnatning',flight:false},
+];
+const NT_INFO_FIELDS={destination:'cfDest',date:'cfDate',match:'cfMatch',otherflights:'cfOther',notes:'cfNotes'};
+let nt={plan:{},proposals:[],votes:[]};
+let ntBusy=false;
+
+function ntEsc(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+// Sheets kan lave tider, datoer og tal om, når de gemmes. Et ' foran gør værdien til tekst.
+// ntAsText sætter det på, og ntTxt fjerner det igen, hvis Sheets sender det med tilbage.
+function ntAsText(v){v=String(v??'').trim();return v?"'"+v:'';}
+function ntTxt(v){v=v==null?'':String(v);return v.startsWith("'")?v.slice(1):v;}
+function ntUrl(v){v=ntTxt(v).trim();return /^https?:\/\//i.test(v)?v:'';}
+function ntNum(v){
+  if(typeof v==='number')return v;
+  const s=ntTxt(v).replace(/[^\d,.]/g,'').replace(/\./g,'').replace(',','.'); // dansk: 16.470,50
+  const n=parseFloat(s);return isFinite(n)?n:null;
+}
+function ntKr(n){return Math.round(n).toLocaleString('da-DK')+' kr.';}
+function ntIsFlight(p){return (NT_GROUPS.find(g=>g.key===ntTxt(p.group))||{}).flight!==false;}
+// Linket vises som en lille knap med sidens navn (fx "airbnb.com"), så titlen kan stå som ren tekst.
+function ntLinkHtml(url){
+  if(!url)return '';
+  let host='link';try{host=new URL(url).hostname.replace(/^www\./,'');}catch(e){}
+  return `<a class="nt-link" href="${ntEsc(url)}" target="_blank" rel="noopener">Se på ${ntEsc(host)} ↗</a>`;
+}
+function ntPersons(p){return parseInt(ntTxt(p.persons))||1;}
+function ntPerPerson(p){const price=ntNum(p.price);return price==null?null:price/ntPersons(p);}
+function ntId(p){return String(ntTxt(p.id));}
+let ntMe=''; // reserve, hvis browseren ikke må gemme (fx privat vindue)
+function ntVoter(){try{return localStorage.getItem('lemVoter')||ntMe;}catch(e){return ntMe;}}
+function ntPickVoter(i){ntMe=NT_VOTERS[i];try{localStorage.setItem('lemVoter',ntMe);}catch(e){}renderNtApp();}
+function ntVotesFor(id){return nt.votes.filter(v=>String(ntTxt(v.proposalId))===String(id));}
+function ntGroupProps(g){return nt.proposals.filter(p=>ntTxt(p.group)===g).sort((a,b)=>ntVotesFor(ntId(b)).length-ntVotesFor(ntId(a)).length);}
+function ntLocked(){return !!ntTxt(nt.plan.locked);}
+function ntWinner(g){const id=ntTxt(nt.plan['win_'+g]);return id?nt.proposals.find(p=>ntId(p)===id):null;}
+
 async function renderNextTrip(){
-  // Load confirmed plan
-  try {
-    const res=await api({method:'GET',sheet:'nexttrip'});
-    const cc=document.getElementById('confirmedContent');
-    if(res.ok&&res.data.length>0){
-      const plan={};res.data.forEach(r=>plan[r.key]=r.value);
-      const rows=[
-        {icon:'📍',label:'Destination',val:plan.destination},
-        {icon:'📅',label:'Dato',val:plan.date},
-        {icon:'⚽',label:'Kamp',val:plan.match},
-        {icon:'✈️',label:'Transport',val:plan.transport},
-        {icon:'🏨',label:'Hotel',val:plan.hotel},
-      ].filter(r=>r.val);
-      cc.innerHTML=rows.map(r=>`<div class="confirmed-row"><div class="confirmed-icon">${r.icon}</div><div><div class="confirmed-label">${r.label}</div><div class="confirmed-val">${r.val}</div></div></div>`).join('');
-      if(plan.notes)cc.innerHTML+=`<div style="margin-top:.75rem;font-size:.82rem;color:rgba(245,240,232,.7);line-height:1.6">${plan.notes}</div>`;
-    } else {
-      document.getElementById('confirmedContent').innerHTML=`<div style="font-size:.85rem;color:rgba(245,240,232,.5);font-style:italic">Ingen bekræftet plan endnu.</div>`;
-    }
-  } catch(e){}
+  await ntLoad();
   renderIdeas();
+}
+async function ntLoad(){
+  try {
+    const [plan,props,votes]=await Promise.all([
+      api({method:'GET',sheet:'nexttrip'}),
+      api({method:'GET',sheet:'proposals'}),
+      api({method:'GET',sheet:'votes'}),
+    ]);
+    nt.plan={};(plan.ok?plan.data:[]).forEach(r=>nt.plan[r.key]=r.value);
+    nt.proposals=props.ok?props.data:[];
+    nt.votes=votes.ok?votes.data:[];
+    renderNtApp();
+  } catch(e){
+    document.getElementById('ntApp').innerHTML=`<div class="nt-empty">❌ Kunne ikke hente næste tur. Prøv igen.</div>`;
+  }
+}
+function renderNtApp(){
+  document.getElementById('ntApp').innerHTML=ntLocked()?ntStatusHtml():ntVotingHtml();
+}
+
+// ── Fase 1: afstemning ──
+function ntVotingHtml(){
+  const me=ntVoter();
+  const p=nt.plan;
+  const info=[['📍',p.destination],['📅',p.date],['⚽',p.match]].filter(r=>ntTxt(r[1]))
+    .map(r=>`<div class="nt-info-row">${r[0]} ${ntEsc(ntTxt(r[1]))}</div>`).join('');
+  const who=`<div class="nt-panel">
+    <h3>Hvem er du?</h3>
+    <div class="nt-chips">${NT_VOTERS.map((n,i)=>`<button class="nt-chip${n===me?' on':''}" onclick="ntPickVoter(${i})">${ntEsc(n)}</button>`).join('')}</div>
+    <div class="nt-hint">${me?`Du stemmer som ${ntEsc(me)}. Giv 👍 til alle forslag, du kan leve med.`:'Vælg dit navn for at stemme. Telefonen husker det.'}</div>
+    ${info?`<div style="margin-top:1rem">${info}</div>`:''}
+    <div class="nt-actions">
+      <button class="btn-sm" onclick="openConfirmedEdit()">✏️ Rediger turinfo</button>
+      <button class="btn-sm" onclick="ntOpenLock()">🔒 Lås valget</button>
+    </div>
+  </div>`;
+  const groups=NT_GROUPS.map(g=>{
+    const props=ntGroupProps(g.key);
+    const voted=new Set(props.flatMap(x=>ntVotesFor(ntId(x)).map(v=>ntTxt(v.voter))));
+    const missing=NT_VOTERS.filter(n=>!voted.has(n)&&!(g.flight&&NT_OWN_FLIGHT.includes(n)));
+    return `<div class="nt-panel">
+      <h3>${g.label}</h3>
+      ${props.length?props.map(x=>ntPropHtml(x,me)).join(''):'<div class="nt-empty">Ingen forslag endnu.</div>'}
+      <div class="nt-missing">${missing.length?'Mangler at stemme: '+missing.map(ntEsc).join(', '):'✅ Alle har stemt'}</div>
+      ${g.flight?'<div class="nt-hint" style="margin:-.4rem 0 .75rem">Ribe flyver fra Billund. Hans fly står under "Andre fly".</div>':''}
+      <button class="btn-sm" onclick="ntOpenProposal('${g.key}')">+ Nyt forslag</button>
+    </div>`;
+  }).join('');
+  return `${who}<div class="nt-groups" style="margin-top:1.25rem">${groups}</div>`;
+}
+function ntPropHtml(p,me){
+  const id=ntId(p);
+  const votes=ntVotesFor(id);
+  const mine=!!me&&votes.some(v=>ntTxt(v.voter)===me);
+  const pp=ntPerPerson(p);
+  const url=ntUrl(p.link);
+  const title=ntEsc(ntTxt(p.title));
+  return `<div class="nt-prop${mine?' mine':''}">
+    <div class="nt-prop-top">
+      <div class="nt-prop-body">
+        <div class="nt-prop-title">${title}</div>
+        ${ntTxt(p.times)?`<div class="nt-prop-meta">${ntIsFlight(p)?'🕐':'📅'} ${ntEsc(ntTxt(p.times))}</div>`:''}
+        ${pp!=null?`<div class="nt-price">${ntKr(pp)} pr. person</div><div class="nt-prop-meta">${ntKr(ntNum(p.price))} i alt for ${ntPersons(p)}</div>`:''}
+        ${ntLinkHtml(url)}
+      </div>
+      <button class="nt-thumb${mine?' on':''}" onclick="ntToggleVote('${ntEsc(id)}')"${me?'':' disabled title="Vælg dit navn først"'}>👍 ${votes.length}</button>
+    </div>
+    <div class="nt-voters">${votes.length?votes.map(v=>ntEsc(ntTxt(v.voter))).join(' · '):'Ingen 👍 endnu'}${ntTxt(p.author)?` — forslag fra ${ntEsc(ntTxt(p.author))}`:''}</div>
+    <button class="nt-del" onclick="ntDeleteProposal('${ntEsc(id)}')" title="Slet forslag">✕</button>
+  </div>`;
+}
+async function ntToggleVote(id){
+  const me=ntVoter();
+  if(!me){toast('Vælg dit navn først');return;}
+  if(ntBusy)return;ntBusy=true;
+  const mine=ntVotesFor(id).filter(v=>ntTxt(v.voter)===me);
+  // Vis ændringen med det samme. Apps Script er langsomt, så vi henter den rigtige liste bagefter.
+  nt.votes=mine.length?nt.votes.filter(v=>!mine.includes(v)):[...nt.votes,{id:'',proposalId:id,voter:me}];
+  renderNtApp();
+  try {
+    if(mine.length){for(const v of mine)await api({action:'delete',sheet:'votes',id:ntTxt(v.id)});}
+    else await api({action:'add',sheet:'votes',row:{proposalId:ntAsText(id),voter:me}});
+  } catch(e){toast('❌ Fejl — prøv igen');}
+  ntBusy=false;
+  ntLoad();
+}
+function ntOpenProposal(group){
+  document.getElementById('ntpGroup').value=group;
+  ['ntpTitle','ntpLink','ntpTimes','ntpPrice'].forEach(i=>document.getElementById(i).value='');
+  document.getElementById('ntpPersons').value='6';
+  ntPropFormLabels();
+  document.getElementById('ntPropOverlay').classList.add('open');
+}
+// Fly har tider. Overnatning har datoer. Feltet er det samme ('times'), kun teksten skifter.
+function ntPropFormLabels(){
+  const flight=document.getElementById('ntpGroup').value!=='overnatning';
+  document.getElementById('ntpTimesLabel').textContent=flight?'Tider':'Datoer';
+  document.getElementById('ntpTimes').placeholder=flight?'f.eks. tor 1.4 15:55 → 20:05':'f.eks. tor 1.4 → søn 5.4 (4 nætter)';
+  document.getElementById('ntpTitle').placeholder=flight?'f.eks. Pegasus PC1074':'f.eks. Airbnb i Taksim, 3 soveværelser';
+}
+async function ntSaveProposal(){
+  const v=i=>document.getElementById(i).value.trim();
+  if(!v('ntpTitle')){toast('Skriv en titel');return;}
+  const link=v('ntpLink');
+  if(link&&!/^https?:\/\//i.test(link)){toast('Linket skal starte med https://');return;}
+  const price=v('ntpPrice')?ntNum(v('ntpPrice')):null;
+  if(v('ntpPrice')&&price==null){toast('Prisen skal være et tal');return;}
+  const persons=parseInt(v('ntpPersons'))||1;
+  if(ntBusy)return;ntBusy=true;
+  const row={group:v('ntpGroup'),title:ntAsText(v('ntpTitle')),link,times:ntAsText(v('ntpTimes')),
+    price:price==null?'':ntAsText(String(Math.round(price))),persons,author:ntVoter()}; // hele kroner: ntNum læser '.' som tusindtalsskilletegn
+  toast('Gemmer…');
+  try {
+    await api({action:'add',sheet:'proposals',row});
+    document.getElementById('ntPropOverlay').classList.remove('open');
+    await ntLoad();toast('💡 Forslag tilføjet!');
+  } catch(e){toast('❌ Fejl — prøv igen');}
+  ntBusy=false;
+}
+async function ntDeleteProposal(id){
+  if(!confirm('Slet forslaget? 👍 på det bliver også slettet.'))return;
+  if(ntBusy)return;ntBusy=true;
+  toast('Sletter…');
+  try {
+    for(const v of ntVotesFor(id))await api({action:'delete',sheet:'votes',id:ntTxt(v.id)});
+    await api({action:'delete',sheet:'proposals',id});
+    await ntLoad();toast('Forslag slettet');
+  } catch(e){toast('❌ Fejl ved sletning');}
+  ntBusy=false;
+}
+
+// ── Lås og lås op ──
+function ntOpenLock(){
+  if(!ntVoter()){toast('Vælg dit navn først');return;}
+  NT_GROUPS.forEach(g=>{
+    const props=ntGroupProps(g.key);
+    const sel=document.getElementById('ntl-'+g.key);
+    sel.innerHTML='<option value="">— Ikke valgt —</option>'+props.map(p=>
+      `<option value="${ntEsc(ntId(p))}">${ntEsc(ntTxt(p.title))} (👍 ${ntVotesFor(ntId(p)).length})</option>`).join('');
+    sel.value=props.length?ntId(props[0]):''; // flest 👍 er valgt på forhånd
+  });
+  document.getElementById('ntLockOverlay').classList.add('open');
+}
+async function ntSaveLock(){
+  if(ntBusy)return;ntBusy=true;
+  toast('Låser…');
+  try {
+    for(const g of NT_GROUPS)await api({action:'setNext',key:'win_'+g.key,value:ntAsText(document.getElementById('ntl-'+g.key).value)});
+    await api({action:'setNext',key:'locked',value:ntVoter()}); // sidst, så siden aldrig viser en halv lås
+    document.getElementById('ntLockOverlay').classList.remove('open');
+    await ntLoad();toast('🔒 Valget er låst');
+  } catch(e){toast('❌ Fejl ved låsning');}
+  ntBusy=false;
+}
+async function ntUnlock(){
+  if(!confirm('Lås valget op? Så kan I stemme igen.'))return;
+  if(ntBusy)return;ntBusy=true;
+  try {
+    await api({action:'setNext',key:'locked',value:''});
+    await ntLoad();toast('🔓 Låst op');
+  } catch(e){toast('❌ Fejl');}
+  ntBusy=false;
+}
+
+// ── Fase 2: statusside ──
+function ntStatusHtml(){
+  const p=nt.plan;
+  const row=(icon,label,val,sub)=>`<div class="confirmed-row"><div class="confirmed-icon">${icon}</div><div><div class="confirmed-label">${label}</div><div class="confirmed-val">${val}</div>${sub?`<div class="confirmed-sub">${sub}</div>`:''}</div></div>`;
+  const text=v=>ntEsc(ntTxt(v));
+  let rows='';
+  if(ntTxt(p.destination))rows+=row('📍','Destination',text(p.destination));
+  if(ntTxt(p.date))rows+=row('📅','Dato',text(p.date));
+  let total=0,hasTotal=false;
+  NT_GROUPS.forEach(g=>{
+    const w=ntWinner(g.key);
+    if(!w){rows+=row(g.label.split(' ')[0],g.label.slice(g.label.indexOf(' ')+1),'Ikke valgt');return;}
+    const url=ntUrl(w.link);
+    const pp=ntPerPerson(w);
+    if(pp!=null){total+=pp;hasTotal=true;}
+    const sub=[ntTxt(w.times)?(g.flight?'🕐 ':'📅 ')+text(w.times):'',pp!=null?ntKr(pp)+' pr. person':''].filter(Boolean).join(' · ');
+    rows+=row(g.label.split(' ')[0],g.label.slice(g.label.indexOf(' ')+1),
+      text(w.title)+(url?` <a href="${ntEsc(url)}" target="_blank" rel="noopener" style="font-size:.75rem">↗</a>`:''),sub);
+  });
+  if(ntTxt(p.otherflights))rows+=row('🛫','Andre fly',`<span style="white-space:pre-line">${text(p.otherflights)}</span>`);
+  if(ntTxt(p.match))rows+=row('⚽','Kamp',`<span style="white-space:pre-line">${text(p.match)}</span>`);
+  const by=ntTxt(p.locked);
+  return `<div class="nt-confirmed">
+    <h3>✅ Turen er låst</h3>
+    ${by&&by!=='1'?`<div class="nt-locked-by">Låst af ${ntEsc(by)}</div>`:''}
+    ${rows}
+    ${hasTotal?`<div class="nt-total">I alt ca. ${ntKr(total)} pr. person</div>`:''}
+    ${ntTxt(p.notes)?`<div class="nt-notes">${text(p.notes)}</div>`:''}
+    <div class="nt-actions">
+      <button class="btn-sm nt-on-dark" onclick="openConfirmedEdit()">✏️ Rediger turinfo</button>
+      <button class="btn-sm nt-on-dark" onclick="ntUnlock()">🔓 Lås op</button>
+    </div>
+  </div>`;
 }
 async function renderIdeas(){
   try {
@@ -997,18 +1284,22 @@ async function deleteIdea(id){
   try { await api({action:'delete',sheet:'ideas',id}); renderIdeas(); } catch(e){}
 }
 function openConfirmedEdit(){
+  // Fyld felterne med det, der er gemt, så man ikke overskriver med tomme felter.
+  for(const [key,elId] of Object.entries(NT_INFO_FIELDS))document.getElementById(elId).value=ntTxt(nt.plan[key]);
   document.getElementById('confirmedOverlay').classList.add('open');
 }
 async function saveConfirmed(){
-  const fields={destination:'cfDest',date:'cfDate',match:'cfMatch',transport:'cfTransport',hotel:'cfHotel',notes:'cfNotes'};
+  if(ntBusy)return;ntBusy=true;
+  toast('Gemmer…');
   try {
-    for(const [key,elId] of Object.entries(fields)){
+    for(const [key,elId] of Object.entries(NT_INFO_FIELDS)){
       const val=document.getElementById(elId).value.trim();
-      await api({action:'setNext',key,value:val});
+      if(val!==ntTxt(nt.plan[key]))await api({action:'setNext',key,value:ntAsText(val)}); // kun ændrede felter
     }
     document.getElementById('confirmedOverlay').classList.remove('open');
-    renderNextTrip();toast('✅ Plan gemt!');
+    await ntLoad();toast('✅ Turinfo gemt!');
   } catch(e){ toast('❌ Fejl ved gemning'); }
+  ntBusy=false;
 }
 
 // ═══════════════════════════════════════════════════════════════
